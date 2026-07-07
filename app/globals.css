@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink-950 text-mist-100 font-body antialiased;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(61, 123, 255, 0.10), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 30%, rgba(139, 92, 246, 0.07), transparent);
+  background-repeat: no-repeat;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #3d7bff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Form control base styling */
+@layer components {
+  .field-label {
+    @apply block text-sm font-medium text-mist-300 mb-2;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-800 px-4 py-3 text-mist-100
+      placeholder:text-mist-500 transition-colors duration-200
+      focus:border-volt focus:outline-none focus:ring-2 focus:ring-volt/30;
+  }
+
+  .field-select {
+    @apply w-full rounded-xl border border-ink-600 bg-ink-800 px-4 py-3 text-mist-100
+      placeholder:text-mist-500 transition-colors duration-200
+      focus:border-volt focus:outline-none focus:ring-2 focus:ring-volt/30
+      appearance-none bg-no-repeat pr-10 cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%237C88A6' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 6l3.5 4 3.5-4'/%3E%3C/svg%3E");
+    background-position: right 0.9rem center;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
